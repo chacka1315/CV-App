@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import '../styles/generalInfos.css';
 
-export default function GeneralInformation({ isOpen, toggleModal }) {
+export default function GeneralInformation({ isOpen, openModal, closeModal }) {
   const initialGeneral = {
     name: '',
     email: '',
@@ -23,13 +23,13 @@ export default function GeneralInformation({ isOpen, toggleModal }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     setPrevGeneral({ ...general });
-    toggleModal();
+    closeModal();
   };
 
   const handleClose = () => {
     console.log('prev :', prevGeneral);
     setGeneral(prevGeneral);
-    toggleModal();
+    closeModal();
   };
 
   const handleReset = (e) => {
@@ -131,7 +131,7 @@ export default function GeneralInformation({ isOpen, toggleModal }) {
             <p>{general.profile}</p>
           </div>
         </div>
-        <EditBtn onClick={toggleModal} />
+        <EditBtn onClick={openModal} />
       </div>
     </section>
   );
@@ -191,3 +191,5 @@ function Modal({ children, isOpen }) {
     <div className={isOpen ? 'showModal modal' : 'hideModal'}>{children}</div>
   );
 }
+
+export { CloseBtn, Modal, EditBtn, capitalize, Input };
