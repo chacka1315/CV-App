@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CloseBtn, Modal } from './GeneralInfos';
+import { CloseBtn, Modal, Form } from './GeneralInfos';
 import '../styles/curriculum.css';
 
 export default function Curriculum({
@@ -73,7 +73,7 @@ export default function Curriculum({
   return (
     <section>
       <Modal isOpen={isOpen}>
-        <Form>
+        <Form className="curriculumForm">
           <CloseBtn onClick={handleClose} />
           <Input
             type="text"
@@ -113,8 +113,8 @@ export default function Curriculum({
       <div className={anotherModalIsOpen ? 'hideInfos' : ''}>
         <h2>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <title>Educational experience</title>
-            <path d="M10,2H14A2,2 0 0,1 16,4V6H20A2,2 0 0,1 22,8V19A2,2 0 0,1 20,21H4A2,2 0 0,1 2,19V8A2,2 0 0,1 4,6H8V4A2,2 0 0,1 10,2M14,6V4H10V6H14M10.5,17.5L17.09,10.91L15.68,9.5L10.5,14.67L8.41,12.59L7,14L10.5,17.5Z" />
+            <title>school</title>
+            <path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z" />
           </svg>
           Educational experience
         </h2>
@@ -129,10 +129,6 @@ export default function Curriculum({
       </div>
     </section>
   );
-}
-
-function Form({ children }) {
-  return <form className="curriculumForm">{children}</form>;
 }
 
 function Experiences({ experiences, handleDelete, handleEdit }) {
@@ -166,7 +162,7 @@ function Experiences({ experiences, handleDelete, handleEdit }) {
 function ExpCard({ children }) {
   return <div className="experienceCard">{children}</div>;
 }
-function Input({ type, id, value, onChange, label }) {
+function Input({ type, id, value, onChange, label, placeholder = '' }) {
   return (
     <div>
       <label htmlFor={id}>{label}</label>
@@ -175,6 +171,7 @@ function Input({ type, id, value, onChange, label }) {
         id={id}
         value={value}
         onChange={onChange}
+        placeholder={placeholder}
         autoComplete="on"
       />
     </div>
@@ -211,3 +208,5 @@ function EditBtn({ onClick, itemId }) {
     </button>
   );
 }
+
+export { Input, ExpCard, EditBtn, DeleteBtn };

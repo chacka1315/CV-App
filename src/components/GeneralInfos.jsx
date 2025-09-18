@@ -51,7 +51,7 @@ export default function GeneralInformation({
   return (
     <section>
       <Modal isOpen={isOpen}>
-        <Form>
+        <Form className="genearalInfosForm">
           <CloseBtn onClick={handleClose} />
           <Input
             type="text"
@@ -163,8 +163,8 @@ function Input({ type, id, value, onChange }) {
   );
 }
 
-function Form({ children }) {
-  return <form className="genearalInfosForm">{children}</form>;
+function Form({ children, className }) {
+  return <form className={className}>{children}</form>;
 }
 
 function EditBtn({ onClick, text = '' }) {
@@ -196,4 +196,4 @@ function Modal({ children, isOpen }) {
   );
 }
 
-export { CloseBtn, Modal, EditBtn };
+export { CloseBtn, Modal, EditBtn, Form };
