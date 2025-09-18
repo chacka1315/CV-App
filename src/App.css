@@ -1,7 +1,7 @@
 .backdrop {
   background-color: #000;
   inset: 0;
-  /* position: fixed; */
+  /* position: relative; */
   height: 100vh;
   width: 100vw;
   pointer-events: none;
@@ -21,24 +21,6 @@
   flex-direction: column;
   width: 100vw;
 }
-
-.editBtn {
-  max-width: 100px;
-  height: auto;
-  padding: 5px 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background-color: var(--color-forth);
-  border: none;
-  color: var(--color-secondary);
-}
-
-.editBtn svg {
-  width: 30px;
-  height: 30px;
-  fill: var(--color-secondary);
+.modalOpened {
+  position: fixed;
 }

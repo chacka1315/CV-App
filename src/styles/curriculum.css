@@ -1,0 +1,129 @@
+/* Modal styles  */
+.hideModal {
+  display: none;
+}
+
+.CVsections section:nth-child(2) .modal {
+  max-width: 700px;
+  min-height: 200px;
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--color-secondary);
+  padding: 20px;
+  border-radius: 5px;
+  border: 2px solid var(--color-primary);
+}
+
+.showModal {
+  display: block;
+}
+
+.curriculumForm .closeBtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateY(-100%);
+  background: none;
+  border: none;
+}
+.curriculumForm .closeBtn svg {
+  max-width: 40px;
+  height: 40px;
+}
+
+.curriculumForm button[type='submit'] {
+  background-color: var(--button-bkgcolor);
+  color: var(--color-secondary);
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  padding: 5px 15px;
+
+  justify-self: center;
+}
+
+.curriculumForm input {
+  border: 1px solid var(--color-tertiary);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.curriculumForm {
+  display: grid;
+  grid-template-rows: repeat(5 1fr);
+  gap: 1rem;
+}
+
+.curriculumForm > div {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1rem;
+}
+
+/* CV styles */
+.experienceCard {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 5px 60px;
+}
+.experienceCard div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.experienceCard button svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--color-secondary);
+}
+
+.experienceCard button {
+  max-width: 100px;
+  height: auto;
+  padding: 5px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  bottom: 0;
+  right: 0;
+  background-color: var(--color-forth);
+  border: none;
+  color: var(--color-secondary);
+}
+
+.experienceCard .separateLine {
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-forth);
+}
+.CVsections section:nth-child(2) {
+  margin-bottom: 50px;
+  /* position: relative; */
+}
+
+.CVsections section:nth-child(2) > div > button {
+  position: absolute;
+  right: 60px;
+  background-color: var(--color-forth);
+  border: none;
+  color: var(--color-secondary);
+  padding: 5px 15px;
+  font-size: 16px;
+}
+
+.CVsections section:nth-child(2) h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+.CVsections section:nth-child(2) h2 svg {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+}

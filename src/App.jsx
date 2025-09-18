@@ -1,17 +1,30 @@
 import { useState } from 'react';
 import './App.css';
-import GeneralInformation from './components/generalInfos';
+import GeneralInformation from './components/GeneralInfos';
+import Curriculum from './components/Curriculum';
 function App() {
-  const [modalIsOpen, setModalisOpen] = useState(false);
+  const [openedModalId, setOpenedModalId] = useState(0);
   return (
-    <div className="container">
+    <div
+      className={openedModalId === 0 ? 'container' : ' container modalOpened'}
+    >
       <div
-        className={modalIsOpen ? 'showBackdrop backdrop' : 'hideBackdrop'}
+        className={
+          openedModalId !== 0 ? 'showBackdrop backdrop' : 'hideBackdrop'
+        }
       ></div>
       <div className="CVsections">
         <GeneralInformation
-          isOpen={modalIsOpen}
-          toggleModal={() => setModalisOpen(!modalIsOpen)}
+          isOpen={openedModalId === 1}
+          anotherModalIsOpen={openedModalId !== 0}
+          openModal={() => setOpenedModalId(1)}
+          closeModal={() => setOpenedModalId(0)}
+        />
+        <Curriculum
+          isOpen={openedModalId === 2}
+          anotherModalIsOpen={openedModalId !== 0}
+          openModal={() => setOpenedModalId(2)}
+          closeModal={() => setOpenedModalId(0)}
         />
       </div>
     </div>
