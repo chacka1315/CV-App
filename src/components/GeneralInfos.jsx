@@ -9,10 +9,10 @@ export default function GeneralInformation({
 }) {
   const initialGeneral = {
     name: 'Your name',
-    email: 'Email',
-    phone: 'Phone number',
-    location: 'Your location',
-    profile: 'Describe yourself',
+    email: 'CV@gmail.com',
+    phone: 'Phone',
+    location: 'Here',
+    profile: '',
   };
   const [general, setGeneral] = useState(initialGeneral);
   const [prevGeneral, setPrevGeneral] = useState(initialGeneral);
@@ -37,13 +37,7 @@ export default function GeneralInformation({
   };
 
   const handleReset = (e) => {
-    setGeneral({
-      name: '',
-      email: '',
-      phone: '',
-      location: '',
-      profile: '',
-    });
+    setGeneral(initialGeneral);
   };
   //display the infos
   const emailLink = 'mailto:' + general.email;
@@ -83,8 +77,6 @@ export default function GeneralInformation({
               id="profile"
               value={general.profile}
               onChange={handleChange}
-              cols="10"
-              rows="3"
             ></textarea>
           </div>
           <div className="formBtn">

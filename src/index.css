@@ -68,7 +68,7 @@ h6 {
   --color-secondary: #fff;
   --color-tertiary: #000;
   --color-forth: #989da4;
-  --shadow-color: rgb(145, 142, 142, 0.5);
+  --shadow-on-white: rgba(0, 0, 0, 0.3) 0px 2px 4px 0px;
   --button-bkgcolor: #199de4;
   --font-family: 'Lexend';
   --paragraph-font-size: 20px;

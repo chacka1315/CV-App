@@ -4,20 +4,31 @@
 }
 
 .CVsections section:first-child .modal {
-  max-width: 700px;
   min-height: 400px;
   position: absolute;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  left: 50vw;
+  transform: translate(-50%, -100%);
   background-color: var(--color-secondary);
   padding: 20px;
   border-radius: 5px;
   border: 2px solid var(--color-primary);
+  animation: pop-up-show 0.3s ease-out;
+  animation-fill-mode: forwards;
 }
 
 .showModal {
   display: block;
+}
+
+@keyframes pop-up-show {
+  from {
+    transform: translate(-50%, -100%);
+  }
+
+  to {
+    transform: translate(-50%, -50%);
+  }
 }
 
 .genearalInfosForm {
@@ -27,11 +38,27 @@
 }
 
 .genearalInfosForm > div {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
 }
 
+.genearalInfosForm .formBtn {
+  flex-direction: row;
+  justify-content: center;
+  gap: 2rem;
+}
+.genearalInfosForm .formBtn button {
+  height: auto;
+  padding: 10px 15px;
+  display: flex;
+  background-color: var(--button-bkgcolor);
+  color: var(--color-secondary);
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
 .genearalInfosForm .closeBtn {
   position: absolute;
   top: 0;
@@ -41,38 +68,9 @@
   border: none;
 }
 
-.genearalInfosForm .formBtn button:last-child {
-  max-width: 150px;
-  height: auto;
-  padding: 5px 10px;
-  display: flex;
-}
-
-.genearalInfosForm .formBtn button {
-  background-color: var(--button-bkgcolor);
-  color: var(--color-secondary);
-  border: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 5px;
-}
 .genearalInfosForm .closeBtn svg {
   max-width: 40px;
   height: 40px;
-}
-
-.genearalInfosForm input,
-.genearalInfosForm textarea {
-  border: 1px solid var(--color-tertiary);
-  border-radius: 5px;
-  padding: 5px;
-}
-
-.genearalInfosForm input:focus,
-.genearalInfosForm textarea:focus {
-  outline: none;
-  border: 2px solid var(--color-primary);
 }
 
 /* Cv styles */
@@ -87,6 +85,7 @@
   gap: 50px;
   justify-items: center;
 }
+
 .hideInfos {
   display: none;
 }
@@ -97,6 +96,14 @@
   flex-direction: column;
   gap: 10px;
   margin-top: 0;
+}
+
+.CVsections section:first-child .contacts a {
+  color: inherit;
+  text-decoration: none;
+}
+.CVsections section:first-child .contacts a:hover {
+  text-decoration: underline;
 }
 
 .showInfos h2,
@@ -142,4 +149,29 @@
   width: 30px;
   height: 30px;
   fill: var(--color-secondary);
+}
+
+@media (max-width: 650px) {
+  .showInfos {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 20px 20px;
+    gap: 20px;
+  }
+  .nameNprofile {
+    align-items: center;
+  }
+
+  .nameNprofile div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 651px) and (max-width: 1000px) {
+  .showInfos {
+    padding: 20px 40px;
+  }
 }
