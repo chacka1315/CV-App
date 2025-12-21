@@ -1,12 +1,35 @@
-# React + Vite
+# React CV Application ⚛️
+A full responsive React single-page application that lets users build, edit, and preview a professional CV in real time — developed as the first major React project in The Odin Project curriculum. 
+This project demonstrates state management, component architecture, and dynamic form handling using modern React (with functional components and hooks).
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🎨 Live preview
+[Try the application (Voir l'application)](https://yourcvapp.netlify.app/)
 
-Currently, two official plugins are available:
+## 🚀 Project Summary
+This application enables users to:
+- Enter personal information (name, email, phone)
+- Add education entries (school, study, dates)
+- Add work experience entries (company, position, responsibilities, dates)
+- Submit and display the complete CV
+- Conditional UI (edit ↔ preview) without page reloads
+The app uses React state and props to manage form data and reflect changes instantly in the UI. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Expanding the ESLint configuration
+## ✨ Key Concepts & Learnings
+This project taught me how to:
+- Structure a React application into reusable, composable components
+- Use state and props to control data flow and UI updates
+- Lift state up to manage data across multiple components
+- Build dynamic forms and conditionally render input vs view modes
+- Think in React’s component-driven architecture rather than imperative DOM manipulation
+- Handle user interactions intuitively (edit / submit toggle)
+- Understand React rendering behavior such as double invocation in StrictMode (expected in development) 
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🧠 Challenges & Reflections
+
+This was my first React project, and it helped me transition from vanilla JavaScript into a component-based UI paradigm.
+At first, managing state across nested components felt challenging — but by lifting state up and organizing logic into smaller pieces, the application became intuitive to manage and scale.
+This project built my confidence in building interactive, reactive interfaces that update seamlessly as users interact with them.
+
+## 🏁 Conclusion
+The React CV Application cemented my understanding of state management, component architecture, and dynamic UI behavior in React — transforming the way I think about building frontend interfaces.
