@@ -1,5 +1,5 @@
 # React CV Application ⚛️
-A full responsive React single-page application that lets users build, edit, and preview a professional CV in real time — developed as the first major React project in The Odin Project curriculum. 
+A full responsive Vite + React single-page application that lets users build, edit, and preview a professional CV in real time — developed as the first major React project in The Odin Project curriculum. 
 This project demonstrates state management, component architecture, and dynamic form handling using modern React (with functional components and hooks).
 
 ## 🎨 Live preview
@@ -25,6 +25,29 @@ This project taught me how to:
 - Handle user interactions intuitively (edit / submit toggle)
 - Understand React rendering behavior such as double invocation in StrictMode (expected in development) 
 
+## Project structure
+```
+├── README.md
+├── dist
+│   ├── assets
+│   ├── index.html
+│   └── logo.svg
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── public
+│   └── logo.svg
+├── src
+│   ├── App.css
+│   ├── App.jsx
+│   ├── assets
+│   ├── components
+│   ├── index.css
+│   ├── main.jsx
+│   └── styles
+└── vite.config.js
+```
 ## 🧠 Challenges & Reflections
 
 This was my first React project, and it helped me transition from vanilla JavaScript into a component-based UI paradigm.
