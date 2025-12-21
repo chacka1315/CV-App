@@ -28,24 +28,20 @@ This project taught me how to:
 ## Project structure
 ```
 ├── README.md
-├── dist
-│   ├── assets
-│   ├── index.html
-│   └── logo.svg
+├── dist/
 ├── eslint.config.js
 ├── index.html
 ├── package-lock.json
 ├── package.json
-├── public
-│   └── logo.svg
+├── public/
 ├── src
 │   ├── App.css
 │   ├── App.jsx
 │   ├── assets
-│   ├── components
+│   ├── components/
 │   ├── index.css
 │   ├── main.jsx
-│   └── styles
+│   └── styles/
 └── vite.config.js
 ```
 ## 🧠 Challenges & Reflections
