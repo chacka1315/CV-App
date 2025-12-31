@@ -5,7 +5,7 @@ import Curriculum from './components/Curriculum';
 import PraticalExp from './components/PraticalExp';
 function App() {
   const [openedModalId, setOpenedModalId] = useState(0);
-  const body = document.querySelector('body');
+  const body = document.querySelector('body') as HTMLBodyElement;
   if (openedModalId !== 0) {
     body.classList.add('resetBodyStyle');
   } else {

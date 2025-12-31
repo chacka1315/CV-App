@@ -1,31 +1,50 @@
 import { useState } from 'react';
+import type React from 'react';
 import '../styles/generalInfos.css';
+
+type GInfosPropsType = {
+  isOpen: boolean;
+  anotherModalIsOpen: boolean;
+  openModal: () => void;
+  closeModal: () => void;
+};
+
+interface InitGeneralInfos {
+  name: string;
+  email: string;
+  phone: string;
+  location: string;
+  profile: string;
+}
 
 export default function GeneralInformation({
   isOpen,
   anotherModalIsOpen,
   openModal,
   closeModal,
-}) {
-  const initialGeneral = {
+}: GInfosPropsType) {
+  const initialGeneral: InitGeneralInfos = {
     name: 'Your name',
     email: 'CV@gmail.com',
     phone: 'Phone',
     location: 'Here',
     profile: '',
   };
+
   const [general, setGeneral] = useState(initialGeneral);
   const [prevGeneral, setPrevGeneral] = useState(initialGeneral);
 
   //Handle the changes in this section
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const fieldName = e.target.id;
     const value = e.target.value;
     const newGeneral = { ...general, [fieldName]: value };
     setGeneral(newGeneral);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setPrevGeneral({ ...general });
     closeModal();
@@ -36,7 +55,7 @@ export default function GeneralInformation({
     closeModal();
   };
 
-  const handleReset = (e) => {
+  const handleReset = () => {
     setGeneral(initialGeneral);
   };
   //display the infos
@@ -45,7 +64,7 @@ export default function GeneralInformation({
   return (
     <section>
       <Modal isOpen={isOpen}>
-        <Form className="genearalInfosForm">
+        <Form className="genearalInfosForm" onSubmit={handleSubmit}>
           <CloseBtn onClick={handleClose} />
           <Input
             type="text"
@@ -83,9 +102,7 @@ export default function GeneralInformation({
             <button type="button" onClick={handleReset}>
               Reset
             </button>
-            <button type="submit" onClick={handleSubmit}>
-              Confirm
-            </button>
+            <button type="submit">Confirm</button>
           </div>
         </Form>
       </Modal>
@@ -133,14 +150,20 @@ export default function GeneralInformation({
   );
 }
 
-function capitalize(string) {
+function capitalize(string: string) {
   if (typeof string !== 'string' || string.length === 0) {
     return string;
   }
   return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-function Input({ type, id, value, onChange }) {
+type InputPropsType = {
+  type: string;
+  id: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+};
+function Input({ type, id, value, onChange }: InputPropsType) {
   return (
     <div>
       <label htmlFor={id}>{capitalize(id)}</label>
@@ -155,11 +178,26 @@ function Input({ type, id, value, onChange }) {
   );
 }
 
-function Form({ children, className }) {
-  return <form className={className}>{children}</form>;
+type FormPropsType = {
+  children: React.ReactNode;
+  className: string;
+  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+};
+
+function Form({ children, className, onSubmit }: FormPropsType) {
+  return (
+    <form className={className} onSubmit={onSubmit}>
+      {children}
+    </form>
+  );
 }
 
-function EditBtn({ onClick, text = '' }) {
+type ButtonProps = {
+  onClick: () => void;
+  text?: string;
+};
+
+function EditBtn({ onClick, text = '' }: ButtonProps) {
   return (
     <button type="button" onClick={onClick} className="editBtn">
       {text}
@@ -171,7 +209,7 @@ function EditBtn({ onClick, text = '' }) {
   );
 }
 
-function CloseBtn({ onClick }) {
+function CloseBtn({ onClick }: ButtonProps) {
   return (
     <button type="button" onClick={onClick} className="closeBtn">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -182,7 +220,11 @@ function CloseBtn({ onClick }) {
   );
 }
 
-function Modal({ children, isOpen }) {
+type ModalPropsType = {
+  children: React.ReactElement;
+  isOpen: boolean;
+};
+function Modal({ children, isOpen }: ModalPropsType) {
   return (
     <div className={isOpen ? 'showModal modal' : 'hideModal'}>{children}</div>
   );

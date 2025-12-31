@@ -1,37 +1,52 @@
 import { useState } from 'react';
-import { CloseBtn, Modal, Form } from './GeneralInfos';
+import type React from 'react';
+import { CloseBtn, Modal, Form } from './GeneralInfos.tsx';
 import '../styles/curriculum.css';
 
+type CurriculumPropsType = {
+  isOpen: boolean;
+  anotherModalIsOpen: boolean;
+  openModal: () => void;
+  closeModal: () => void;
+};
+
+interface Study {
+  studyTitle: string;
+  schoolName: string;
+  studyBigin: string;
+  studyEnd: string;
+  id: string;
+}
 export default function Curriculum({
   isOpen,
   anotherModalIsOpen,
   openModal,
   closeModal,
-}) {
-  const experienceModel = {
+}: CurriculumPropsType) {
+  const experienceModel: Study = {
     studyTitle: '',
     schoolName: '',
     studyBigin: '',
     studyEnd: '',
     id: crypto.randomUUID(),
   };
-  const [curriculum, setCurriculum] = useState([]);
+  const [curriculum, setCurriculum] = useState<Study[]>([]);
   const [formData, setFormData] = useState(experienceModel);
-  const [onEdit, setOnEdit] = useState(null);
+  const [onEdit, setOnEdit] = useState<Study | null>(null);
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const fieldName = e.target.id;
     const value = e.target.value;
     const newFormData = { ...formData, [fieldName]: value };
     setFormData(newFormData);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!onEdit) setCurriculum([...curriculum, formData]);
 
     if (onEdit) {
-      let newCurriculum = [];
+      let newCurriculum: Study[] = [];
       curriculum.forEach((experience) => {
         newCurriculum.push(
           experience.id === onEdit.id ? { ...formData } : experience
@@ -43,14 +58,14 @@ export default function Curriculum({
     closeModal();
   };
 
-  const handleDelete = (experienceId) => {
+  const handleDelete = (experienceId: string) => {
     const newCurriculum = curriculum.filter(
       (experience) => experience.id !== experienceId
     );
     setCurriculum(newCurriculum);
   };
 
-  const handleEdit = (experienceId) => {
+  const handleEdit = (experienceId: string) => {
     const experience = curriculum.find(
       (experience) => experience.id === experienceId
     );
@@ -73,7 +88,7 @@ export default function Curriculum({
   return (
     <section>
       <Modal isOpen={isOpen}>
-        <Form className="curriculumForm">
+        <Form className="curriculumForm" onSubmit={handleSubmit}>
           <CloseBtn onClick={handleClose} />
           <Input
             type="text"
@@ -105,9 +120,7 @@ export default function Curriculum({
             onChange={handleChange}
             label="End date"
           />
-          <button type="submit" onClick={handleSubmit}>
-            Confirm
-          </button>
+          <button type="submit">Confirm</button>
         </Form>
       </Modal>
       <div className={anotherModalIsOpen ? 'hideInfos' : ''}>
@@ -131,7 +144,13 @@ export default function Curriculum({
   );
 }
 
-function Experiences({ experiences, handleDelete, handleEdit }) {
+type ExpPropsType = {
+  experiences: Study[];
+  handleDelete: (id: string) => void;
+  handleEdit: (id: string) => void;
+};
+
+function Experiences({ experiences, handleDelete, handleEdit }: ExpPropsType) {
   const experiencesList = experiences.map((experience) => {
     return (
       <ExpCard key={experience.id}>
@@ -159,10 +178,27 @@ function Experiences({ experiences, handleDelete, handleEdit }) {
   return experiencesList;
 }
 
-function ExpCard({ children }) {
+function ExpCard({ children }: { children: React.ReactNode }) {
   return <div className="experienceCard">{children}</div>;
 }
-function Input({ type, id, value, onChange, label, placeholder = '' }) {
+
+type InputPropsType = {
+  type: string;
+  id: string;
+  value: string;
+  label: string;
+  placeholder?: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+};
+
+function Input({
+  type,
+  id,
+  value,
+  onChange,
+  label,
+  placeholder = '',
+}: InputPropsType) {
   return (
     <div>
       <label htmlFor={id}>{label}</label>
@@ -178,7 +214,13 @@ function Input({ type, id, value, onChange, label, placeholder = '' }) {
   );
 }
 
-function DeleteBtn({ onClick, itemId }) {
+type ButtonProps = {
+  onClick: () => void;
+  text?: string;
+  itemId: string;
+};
+
+function DeleteBtn({ onClick, itemId }: ButtonProps) {
   return (
     <button type="button" data-id={itemId} onClick={onClick}>
       <svg
@@ -193,7 +235,7 @@ function DeleteBtn({ onClick, itemId }) {
   );
 }
 
-function EditBtn({ onClick, itemId }) {
+function EditBtn({ onClick, itemId }: ButtonProps) {
   return (
     <button
       type="button"

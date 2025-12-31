@@ -1,45 +1,69 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { CloseBtn, Modal, Form } from './GeneralInfos';
 import { Input, ExpCard, EditBtn, DeleteBtn } from './Curriculum';
 import '../styles/praticalExp.css';
+
+type ExpPropsType = {
+  isOpen: boolean;
+  anotherModalIsOpen: boolean;
+  openModal: () => void;
+  closeModal: () => void;
+};
+
+interface Responstability {
+  name: string;
+  id: string;
+}
+
+interface Expercience {
+  compagnyName: string;
+  positionTitle: string;
+  responsability: Responstability[] | string;
+  workBigin: string;
+  workEnd: string;
+  id: string;
+}
 
 export default function PraticalExp({
   isOpen,
   anotherModalIsOpen,
   openModal,
   closeModal,
-}) {
-  const experienceModel = {
+}: ExpPropsType) {
+  const experienceModel: Expercience = {
     compagnyName: '',
     positionTitle: '',
-    responsability: '',
+    responsability: [],
     workBigin: '',
     workEnd: '',
     id: crypto.randomUUID(),
   };
-  const [experiences, setExperiences] = useState([]);
-  const [formData, setFormData] = useState(experienceModel);
-  const [onEdit, setOnEdit] = useState(null);
 
-  const handleChange = (e) => {
+  const [experiences, setExperiences] = useState<Expercience[]>([]);
+  const [formData, setFormData] = useState(experienceModel);
+  const [onEdit, setOnEdit] = useState<Expercience | null>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const fieldName = e.target.id;
     const value = e.target.value;
     const newFormData = { ...formData, [fieldName]: value };
     setFormData(newFormData);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    let respTab = formData.responsability.split('/');
-    respTab = respTab.map((resp) => {
-      return { name: resp, id: crypto.randomUUID() };
-    });
+    let respTab: Responstability[] = [];
+    if (typeof formData.responsability === 'string') {
+      respTab = formData.responsability.split('/').map((resp) => {
+        return { name: resp, id: crypto.randomUUID() };
+      });
+    }
 
     const cleanFormData = { ...formData, responsability: respTab };
     if (!onEdit) setExperiences([...experiences, cleanFormData]);
 
     if (onEdit) {
-      let newExperiences = [];
+      let newExperiences: Expercience[] = [];
       experiences.forEach((experience) => {
         newExperiences.push(
           experience.id === onEdit.id
@@ -53,18 +77,21 @@ export default function PraticalExp({
     closeModal();
   };
 
-  const handleDelete = (experienceId) => {
+  const handleDelete = (experienceId: string) => {
     const newExperiences = experiences.filter(
       (experience) => experience.id !== experienceId
     );
     setExperiences(newExperiences);
   };
 
-  const handleEdit = (experienceId) => {
+  const handleEdit = (experienceId: string) => {
     const experience = experiences.find(
       (experience) => experience.id === experienceId
     );
-    if (experience) {
+
+    if (!experience) return;
+
+    if (Array.isArray(experience.responsability)) {
       let respTab = experience.responsability.map((resp) => resp.name);
       const respString = respTab.join('/');
       const cleanExperience = { ...experience, responsability: respString };
@@ -86,7 +113,7 @@ export default function PraticalExp({
   return (
     <section>
       <Modal isOpen={isOpen}>
-        <Form className="praticalExpForm">
+        <Form className="praticalExpForm" onSubmit={handleSubmit}>
           <CloseBtn onClick={handleClose} />
           <Input
             type="text"
@@ -107,7 +134,7 @@ export default function PraticalExp({
             <input
               type="text"
               id="responsability"
-              value={formData.responsability}
+              value={formData.responsability.toString()}
               onChange={handleChange}
               placeholder="Ex : Managing people/Writing letters..."
               autoComplete="on"
@@ -129,9 +156,7 @@ export default function PraticalExp({
             onChange={handleChange}
             label="End date"
           />
-          <button type="submit" onClick={handleSubmit}>
-            Confirm
-          </button>
+          <button type="submit">Confirm</button>
         </Form>
       </Modal>
       <div className={anotherModalIsOpen ? 'hideInfos' : ''}>
@@ -155,7 +180,17 @@ export default function PraticalExp({
   );
 }
 
-function Experiences({ experiences, handleDelete, handleEdit }) {
+type DisplayExpProps = {
+  experiences: Expercience[];
+  handleDelete: (id: string) => void;
+  handleEdit: (id: string) => void;
+};
+
+function Experiences({
+  experiences,
+  handleDelete,
+  handleEdit,
+}: DisplayExpProps) {
   const experiencesList = experiences.map((experience) => {
     return (
       <ExpCard key={experience.id}>
@@ -169,7 +204,7 @@ function Experiences({ experiences, handleDelete, handleEdit }) {
           <div>
             <h3>{experience.compagnyName}</h3>
             <p>{experience.positionTitle}</p>
-            <List array={experience.responsability} />
+            <List responsability={experience.responsability} />
           </div>
         </div>
 
@@ -191,7 +226,14 @@ function Experiences({ experiences, handleDelete, handleEdit }) {
   return experiencesList;
 }
 
-function List({ array }) {
-  const list = array.map((resp) => <li key={resp.id}>{resp.name}</li>);
-  return <ul>{list}</ul>;
+type ListProps = {
+  responsability: Responstability[] | string;
+};
+function List({ responsability }: ListProps) {
+  if (Array.isArray(responsability)) {
+    const list = responsability.map((resp) => (
+      <li key={resp.id}>{resp.name}</li>
+    ));
+    return <ul>{list}</ul>;
+  }
 }
